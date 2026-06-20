@@ -1,0 +1,115 @@
+use fizzy;
+-- Student Marks dataset
+-- 1. Display all records
+select * from marks;
+-- 2. Display only student names
+select MyUnknownColumn as Student_name from marks;
+-- 3. Display male students 
+select * from marks where Gender = 'M';
+select * from marks where Gender like '%M';
+-- 4. Display female students 
+select * from marks where gender = 'F';
+select * from marks where gender like '%F';
+-- 5.Students who scored more than 80 in maths 
+select
+  MyUnknownColumn as student_name,
+  gender,
+  maths
+  from marks 
+  where maths > 80;
+-- Students who scored between 60 and 80 in physics
+select 
+MyUnknownColumn as student_name,
+gender,
+Physics
+from marks
+where physics between 60 and 80;
+-- 7. Sort students by maths marks (Highest first)
+select 
+MyUnknownColumn as student_name,
+maths
+from marks
+order by 2 desc;
+select 
+MyUnknownColumn as student_name,
+max(maths) 
+from marks 
+group by 1 
+order by 2 desc;
+-- 8. sort students alphabetically
+select 
+MyUnknownColumn as student_names
+from marks
+order by 1;
+-- 9. find the highest maths marks
+select max(maths) as highest_math_marks from marks;
+-- 10. Find the lowest physics marks
+select min(physics) as lowest_physics_marks from marks;
+-- 11. find Average chemistry marks
+select avg(chemistry) as Avg_che_marks from marks;
+-- 12. count total students
+select
+count(MyUnknownColumn) as number_of_students
+from marks;
+select
+row_number() over (order by MyUnknownColumn) as serial_no,
+MyUnknownColumn as stu_names,
+count(*) over() as total_students
+from marks;
+-- 13. Count Male students
+select 
+count(*) as male_count
+from marks
+where gender like '%M';
+select 
+row_number() over (order by MyUnknownColumn) as serial_no,
+MyUnknownColumn as stu_name,
+count(*) as male_count
+from marks
+where gender like '%M'
+group by 2;
+select 
+ MyUnknownColumn as stu_name,
+ row_number() over (order by gender) as male_count,
+ gender
+ from marks
+ where gender like '%M';
+-- 14. Find total English marks
+select 
+    sum(English) as Total_english 
+    from marks;
+-- 15. Find students whose name starts with 'J'
+SELECT 
+    MyUnknownColumn AS stu_name
+FROM
+    marks
+WHERE
+    MyUnknownColumn LIKE 'J%';
+-- Ends with 'N'
+    SELECT 
+    MyUnknownColumn AS stu_name
+FROM
+    marks
+WHERE
+    MyUnknownColumn LIKE '%n';
+-- starts with 'J' and ends with 'N'
+SELECT 
+    MyUnknownColumn AS stu_name
+FROM
+    marks
+WHERE
+    MyUnknownColumn LIKE 'J%N';
+-- Starts with 'S' and ends with "H"
+    SELECT 
+    MyUnknownColumn AS stu_name
+FROM
+    marks
+WHERE
+    MyUnknownColumn LIKE 'S____H';
+-- 15. Find students born after 1989
+select
+  row_number() over (order by MyUnknownColumn) as serial_no,
+  MyUnknownColumn as student_names,
+  DOB 
+  from marks
+  where year(str_to_date(dob,'%d-%m-%y')) > 1989;
